@@ -7,6 +7,8 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+const baseUrl = process.env.PREVIEW_BASE_URL || process.env.BASE_URL || '/';
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Haxnation Blog',
@@ -35,7 +37,7 @@ const config = {
   // Navbar/footer/search paths below are baseUrl-relative for the same
   // reason: never hardcode '/blog/' there.
   url: process.env.SITE_URL || 'https://blog.haxnation.org',
-  baseUrl: process.env.PREVIEW_BASE_URL || process.env.BASE_URL || '/',
+  baseUrl,
 
   organizationName: 'haxnation',  // GitHub org/user owning the repo
   projectName: 'blog',     // Repo name
@@ -43,15 +45,15 @@ const config = {
 
   onBrokenLinks: 'throw',
 
-  // ── Analytics: Microsoft Clarity ─────────────────────────────────
-  // Proper Docusaurus way: declarative <head> tag (SPA-safe, no raw
-  // <script> paste into pages). Runs on every route, once per page load.
+  // ── Consent + Analytics: Microsoft Clarity (consent-gated) ───────
+  // Clarity (yhnl14eoha) must NOT load before analytics consent, so it is
+  // no longer a declarative headTag. static/js/consent.js renders the
+  // default-deny banner and lazy-loads Clarity only after opt-in
+  // (and stops/removes it on withdrawal). See that file.
   headTags: [
     {
       tagName: 'script',
-      attributes: { type: 'text/javascript' },
-      innerHTML:
-        '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "yhnl14eoha");',
+      attributes: { type: 'text/javascript', src: `${baseUrl}js/consent.js`, defer: 'true' },
     },
   ],
 

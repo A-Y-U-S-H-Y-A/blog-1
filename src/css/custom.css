@@ -2016,3 +2016,23 @@ header.hero--primary {
 }
 
 
+
+/* ═══ COOKIE CONSENT BANNER (static/js/consent.js) ═══ */
+.hax-consent{position:fixed;left:0;right:0;bottom:0;z-index:100000;padding:1rem}
+.hax-consent__panel{position:relative;max-width:52rem;margin:0 auto;background:var(--hax-surface);border:var(--hax-border);box-shadow:8px 8px 0 0 var(--hax-bc);padding:1.25rem;font-family:var(--hax-mono)}
+.hax-consent__title{font-family:var(--hax-mono);font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .5rem;color:var(--hax-ink)}
+.hax-consent__text{font-family:var(--hax-sans);font-size:.82rem;line-height:1.5;color:var(--hax-ink);margin:0}
+.hax-consent__notice{background:#ffeb3b;color:#0b0b0b;padding:0 4px;font-weight:700}
+.hax-consent__toggles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem;font-size:.75rem}
+.hax-consent__toggle{display:flex;gap:.5rem;align-items:flex-start;border:1px solid var(--hax-bc);padding:.6rem;color:var(--hax-ink)}
+.hax-consent__toggle--locked{opacity:.65}
+.hax-consent__hidden{display:none !important}
+.hax-consent__actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.hax-consent__btn{font-family:var(--hax-mono);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:2px solid var(--hax-bc);padding:.55rem 1rem;cursor:pointer;background:transparent;color:var(--hax-ink);box-shadow:3px 3px 0 0 var(--hax-bc);transition:background 75ms linear,color 75ms linear,transform 75ms linear}
+.hax-consent__btn:hover{background:var(--hax-ink);color:#5ce1e6;transform:translate(1px,1px);box-shadow:2px 2px 0 0 var(--hax-bc)}
+.hax-consent__btn--primary{background:#5ce1e6;color:#0b0b0b}
+.hax-consent__btn--primary:hover{background:var(--hax-ink);color:#5ce1e6}
+.hax-consent__close{position:absolute;top:.4rem;right:.6rem;background:transparent;border:none;font-size:1.2rem;cursor:pointer;color:var(--hax-ink)}
+.hax-consent__footer-btn{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-transform:inherit;letter-spacing:inherit;padding:0;text-decoration:underline;text-underline-offset:3px}
+.hax-consent__footer-btn:hover{color:#5ce1e6}
+@media(max-width:640px){.hax-consent{padding:.6rem}.hax-consent__toggles{grid-template-columns:1fr}.hax-consent__actions{flex-direction:column}.hax-consent__btn{width:100%;text-align:center}}
